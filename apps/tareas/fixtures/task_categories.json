@@ -1,0 +1,9 @@
+[
+  {"model": "tareas.taskcategory", "pk": 1, "fields": {"nombre": "Riego", "color": "#3498db"}},
+  {"model": "tareas.taskcategory", "pk": 2, "fields": {"nombre": "Poda", "color": "#27ae60"}},
+  {"model": "tareas.taskcategory", "pk": 3, "fields": {"nombre": "Fertilización", "color": "#f39c12"}},
+  {"model": "tareas.taskcategory", "pk": 4, "fields": {"nombre": "Cosecha", "color": "#e74c3c"}},
+  {"model": "tareas.taskcategory", "pk": 5, "fields": {"nombre": "Inspección", "color": "#9b59b6"}},
+  {"model": "tareas.taskcategory", "pk": 6, "fields": {"nombre": "Trasplante", "color": "#1abc9c"}},
+  {"model": "tareas.taskcategory", "pk": 7, "fields": {"nombre": "Control de plagas", "color": "#e67e22"}}
+]

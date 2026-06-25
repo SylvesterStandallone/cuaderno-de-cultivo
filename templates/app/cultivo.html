@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Mis Cultivos — Calendario de Cultivo{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <h2 style="font-size: 2rem; font-weight: 800; margin:0; background: linear-gradient(135deg, var(--color-primary), #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🌿 Mis Plantas</h2>
+    <button class="btn btn-primary" id="btn-new-plant">+ Nueva Planta</button>
+</div>
+
+<div id="plants-container" class="data-grid">
+    <!-- JS inyectará las plantas aquí -->
+</div>
+
+<!-- ─── Modal Nueva Planta ───────────────────────────────────── -->
+<div class="modal-overlay" id="modal-plant">
+    <div class="modal" style="max-height: 90vh; overflow-y: auto;">
+        <div class="modal-header">
+            <h3 class="modal-title">Registrar Planta(s)</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form id="form-plant">
+
+            <!-- Nombre + Cantidad -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label class="form-label">
+                        Nombre Base
+                        <span class="tooltip-icon" data-tip="Si registras más de una planta, se numerarán automáticamente: Amnesia 1, Amnesia 2…">ⓘ</span>
+                    </label>
+                    <input type="text" id="plant-nombre" class="form-control" required placeholder="Ej: Amnesia Haze">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        Cantidad
+                        <span class="tooltip-icon" data-tip="Cuántas plantas crear de este lote. Si pones 3, se crean 'Nombre 1', 'Nombre 2' y 'Nombre 3' con las mismas propiedades.">ⓘ</span>
+                    </label>
+                    <input type="number" id="plant-cantidad" class="form-control" required min="1" value="1">
+                </div>
+            </div>
+
+            <!-- Genética -->
+            <div class="form-group">
+                <label class="form-label">
+                    Genética
+                    <span class="tooltip-icon" data-tip="La variedad o cepa de la planta. Ej: OG Kush, White Widow. Si no existe todavía, presinoná el botón '+' para crearla al instante.">ⓘ</span>
+                </label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <select id="plant-genetic" class="form-control" required style="flex:1;"></select>
+                    <button type="button" class="btn btn-secondary" onclick="openModal('modal-genetic')" style="padding: 0 1rem; font-size:1.2rem;" title="Crear nueva genética">+</button>
+                </div>
+            </div>
+
+            <!-- Lote -->
+            <div class="form-group">
+                <label class="form-label">
+                    Lote
+                    <span class="tooltip-icon" data-tip="El espacio físico donde está la planta: una maceta, un bancal, un sector del invernadero. Presinoná '+' para crear un lote nuevo.">ⓘ</span>
+                </label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <select id="plant-lot" class="form-control" required style="flex:1;"></select>
+                    <button type="button" class="btn btn-secondary" onclick="openModal('modal-lot')" style="padding: 0 1rem; font-size:1.2rem;" title="Crear nuevo lote">+</button>
+                </div>
+            </div>
+
+            <!-- Estado -->
+            <div class="form-group">
+                <label class="form-label">Estado actual</label>
+                <select id="plant-estado" class="form-control" required>
+                    <option value="planeada">Planeada (A futuro)</option>
+                    <option value="activa" selected>Activa (En curso)</option>
+                    <option value="cosechada">Cosechada</option>
+                    <option value="descartada">Descartada</option>
+                </select>
+            </div>
+
+            <!-- ─── Fechas ─────────────────────────────────────────── -->
+            <div class="form-group">
+                <label class="form-label">
+                    Fecha de inicio
+                    <span class="tooltip-icon" data-tip="¿Cuándo germinó o se plantó? Esta es la fecha real de inicio del ciclo de vida de la planta.">ⓘ</span>
+                </label>
+                <input type="date" id="plant-fecha-inicio" class="form-control" required>
+            </div>
+
+            <!-- Toggle para separar fechas -->
+            <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label class="toggle-row" style="display:flex; align-items:center; gap:0.75rem; cursor:pointer;">
+                    <input type="checkbox" id="toggle-fecha-registro" style="width:auto; cursor:pointer; accent-color: var(--color-primary);">
+                    <span style="font-size:0.9rem; color:var(--color-muted);">Separar fecha de registro
+                        <span class="tooltip-icon" data-tip="Por defecto, la fecha de registro (cuándo se anotó en la app) es la misma que la de inicio. Activá esta opción si empezaste a cultivar antes de usar la app y querés anotar ambas fechas por separado.">ⓘ</span>
+                    </span>
+                </label>
+            </div>
+
+            <!-- Campo fecha de registro (oculto por defecto) -->
+            <div class="form-group" id="group-fecha-registro" style="display:none;">
+                <label class="form-label">
+                    Fecha de registro
+                    <span class="tooltip-icon" data-tip="¿Cuándo anotaste esta planta en la app? Puede ser posterior a la fecha real de inicio si la planta ya venía creciendo.">ⓘ</span>
+                </label>
+                <input type="date" id="plant-fecha-registro" class="form-control">
+                <small style="color:var(--color-muted); font-size:0.78rem; margin-top:0.3rem; display:block;">
+                    Si lo dejás vacío, se usará la fecha de inicio como fecha de registro.
+                </small>
+            </div>
+
+            <!-- Notas -->
+            <div class="form-group">
+                <label class="form-label">Notas o detalles extras</label>
+                <textarea id="plant-notas" class="form-control" rows="2" placeholder="Ej: Semilla germinada en jiffy, sustrato 70% coco…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 0.8rem;">Guardar Planta(s)</button>
+        </form>
+    </div>
+</div>
+
+<!-- ─── Modal Nueva Genética ─────────────────────────────────── -->
+<div class="modal-overlay" id="modal-genetic" style="z-index: 1050;">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">Nueva Genética</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form id="form-genetic">
+            <div class="form-group">
+                <label class="form-label">
+                    Nombre
+                    <span class="tooltip-icon" data-tip="El nombre de la variedad o cepa. Ej: OG Kush, Gorilla Glue, Auto Blueberry. Debe ser único.">ⓘ</span>
+                </label>
+                <input type="text" id="genetic-nombre" class="form-control" required placeholder="Ej: White Widow">
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Descripción
+                    <span class="tooltip-icon" data-tip="Opcional. Podés anotar características: tiempo de floración, tipo (indica/sativa/auto), origen del banco de semillas, etc.">ⓘ</span>
+                </label>
+                <textarea id="genetic-desc" class="form-control" rows="3" placeholder="Ej: Indica 70%, 8 semanas de floración, banco Royal Queen Seeds…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Crear Genética</button>
+        </form>
+    </div>
+</div>
+
+<!-- ─── Modal Nuevo Lote ──────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-lot" style="z-index: 1050;">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">Nuevo Lote</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form id="form-lot">
+            <div class="form-group">
+                <label class="form-label">
+                    Nombre del lote
+                    <span class="tooltip-icon" data-tip="Un nombre para identificar este espacio físico de cultivo. Ej: Maceta #3, Bancal Sur, Grow Tent A.">ⓘ</span>
+                </label>
+                <input type="text" id="lot-nombre" class="form-control" required placeholder="Ej: Bancal Norte">
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Descripción
+                    <span class="tooltip-icon" data-tip="Opcional. Podés anotar el tamaño, sustrato, ubicación, condiciones de luz, etc.">ⓘ</span>
+                </label>
+                <textarea id="lot-desc" class="form-control" rows="3" placeholder="Ej: Maceta 20L, sustrato coco + perlita, indoor 600W…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Crear Lote</button>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/cultivo.js"></script>
+{% endblock %}

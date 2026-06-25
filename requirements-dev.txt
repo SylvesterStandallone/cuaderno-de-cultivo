@@ -1,0 +1,5 @@
+# Dependencias solo para desarrollo y testing
+pytest
+pytest-django
+pytest-cov
+factory-boy

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio — Calendario de Cultivo{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>🌱 Calendario de Cultivo</h1>
+  <p class="hero-sub">Registrá y planificá tus tareas de cultivo desde cualquier lugar.</p>
+
+  <div class="card-grid">
+    <a href="/app/cultivo/" class="card" id="card-cultivo">
+      <span class="card-icon">🪴</span>
+      <h2>Cultivos</h2>
+      <p>Genéticas, lotes y plantas</p>
+    </a>
+    <a href="/app/calendario/" class="card" id="card-calendario">
+      <span class="card-icon">📅</span>
+      <h2>Calendario</h2>
+      <p>Eventos planificados</p>
+    </a>
+    <a href="/app/tareas/" class="card" id="card-tareas">
+      <span class="card-icon">✅</span>
+      <h2>Tareas</h2>
+      <p>Registro de actividades</p>
+    </a>
+    <a href="/admin/" class="card card-admin" id="card-admin">
+      <span class="card-icon">⚙️</span>
+      <h2>Admin</h2>
+      <p>Panel de administración</p>
+    </a>
+  </div>
+</section>
+{% endblock %}

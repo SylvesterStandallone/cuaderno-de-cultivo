@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Rutinas — Calendario de Cultivo{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <h2 style="font-size: 2rem; font-weight: 800; margin:0; background: linear-gradient(135deg, var(--color-primary), #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        📋 Rutinas
+        <span class="tooltip-icon" data-tip="Las rutinas son tareas recurrentes asociadas a tus plantas. Pueden repetirse cada día, cada semana, cada mes o por lote. Se registran aquí para llevar un historial de lo que hiciste y cuándo.">ⓘ</span>
+    </h2>
+    <button class="btn btn-primary" id="btn-new-tarea">+ Nueva Rutina</button>
+</div>
+
+<div id="tareas-container" class="data-grid">
+    <!-- JS inyectará las tareas aquí -->
+</div>
+
+<!-- ─── Modal Nueva Tarea / Rutina ─────────────────────────── -->
+<div class="modal-overlay" id="modal-tarea">
+    <div class="modal" style="max-height: 90vh; overflow-y: auto;">
+        <div class="modal-header">
+            <h3 class="modal-title">Registrar Rutina</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form id="form-tarea">
+
+            <div class="form-group">
+                <label class="form-label">
+                    Título
+                    <span class="tooltip-icon" data-tip="Describí brevemente qué hiciste o qué vas a hacer. Ej: Riego, Poda de hojas, Aplicación de fertilizante.">ⓘ</span>
+                </label>
+                <input type="text" id="tarea-titulo" class="form-control" required placeholder="Ej: Riego profundo">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    Categoría
+                    <span class="tooltip-icon" data-tip="Agrupá tus rutinas por tipo para verlas ordenadas y filtrarlas. Ej: Riego, Nutrición, Poda, Cosecha.">ⓘ</span>
+                </label>
+                <select id="tarea-categoria" class="form-control" required></select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    Planta
+                    <span class="tooltip-icon" data-tip="¿A qué planta corresponde esta tarea? Es obligatorio para llevar un historial individual de cada planta.">ⓘ</span>
+                </label>
+                <select id="tarea-plant" class="form-control" required></select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    Estado
+                </label>
+                <select id="tarea-estado" class="form-control" required>
+                    <option value="ejecutado" selected>Ejecutado (ya se hizo)</option>
+                    <option value="programado">Programado (pendiente)</option>
+                    <option value="pospuesto">Pospuesto</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    Fecha
+                    <span class="tooltip-icon" data-tip="Fecha en que se realizó o está programada la rutina.">ⓘ</span>
+                </label>
+                <input type="date" id="tarea-fecha" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Notas</label>
+                <textarea id="tarea-notas" class="form-control" rows="2" placeholder="Detalles adicionales, cantidades, observaciones…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 0.8rem;">Guardar Rutina</button>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/tareas.js"></script>
+{% endblock %}

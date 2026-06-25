@@ -1,0 +1,17 @@
+# ─── Framework ────────────────────────────────────────────────
+Django>=5.0,<6.0
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+
+# ─── Config desde .env ────────────────────────────────────────
+python-decouple>=3.8
+
+# ─── Servidor WSGI (Windows-compatible) ───────────────────────
+waitress>=3.0
+whitenoise>=6.6.0
+
+# ─── Túnel ngrok ──────────────────────────────────────────────
+pyngrok>=7.0
+
+# ─── Backup de base de datos ──────────────────────────────────
+django-dbbackup>=4.1

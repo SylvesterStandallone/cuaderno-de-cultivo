@@ -1,0 +1,239 @@
+/* ── UI Components (Forms, Modals, Tables) ───────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: none; outline: none;
+  font-size: 0.9rem;
+}
+.btn-primary { background: var(--color-primary); color: #000; }
+.btn-primary:hover {
+  background: var(--color-primary-dark); transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+}
+.btn-secondary { background: var(--color-border); color: var(--color-text); }
+.btn-secondary:hover { background: #3a3d4d; }
+
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+.modal {
+  background: var(--color-surface); width: 90%; max-width: 500px;
+  border-radius: var(--radius); border: 1px solid var(--color-border);
+  padding: 2rem; box-shadow: var(--shadow); transform: translateY(20px);
+  transition: transform 0.3s;
+}
+.modal-overlay.active .modal { transform: translateY(0); }
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.modal-title { font-size: 1.25rem; font-weight: 700; }
+.modal-close { background: none; border: none; color: var(--color-muted); font-size: 1.5rem; cursor: pointer; }
+
+.form-group { margin-bottom: 1.25rem; text-align: left; }
+.form-label { display: block; font-size: 0.85rem; color: var(--color-muted); margin-bottom: 0.5rem; font-weight: 600; }
+.form-control {
+  width: 100%; padding: 0.75rem 1rem; border-radius: 8px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--color-border);
+  color: var(--color-text); font-family: inherit; transition: border-color 0.2s;
+}
+.form-control:focus { border-color: var(--color-primary); outline: none; }
+.form-control option { background: var(--color-surface); }
+
+.data-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
+}
+.data-card {
+  background: rgba(255,255,255,0.02); border: 1px solid var(--color-border);
+  border-radius: var(--radius); padding: 1.5rem; backdrop-filter: blur(10px);
+  transition: border-color 0.2s, transform 0.2s; text-align: left;
+}
+.data-card:hover { border-color: var(--color-primary); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.data-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.data-card-title { font-weight: 700; font-size: 1.1rem; margin: 0;}
+.badge {
+  padding: 0.25rem 0.6rem; border-radius: 99px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+}
+.badge-activa { background: rgba(74, 222, 128, 0.2); color: var(--color-primary); border: 1px solid rgba(74, 222, 128, 0.3); }
+.badge-planeada { background: rgba(96, 165, 250, 0.2); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); }
+.badge-cosechada { background: rgba(167, 139, 250, 0.2); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.3); }
+.badge-descartada { background: rgba(248, 113, 113, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+
+/* ── Mobile UI/UX ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Modales a Pantalla Completa (Full Screen Modals) */
+  .modal {
+    width: 100%; height: 100%; max-height: 100vh !important; max-width: none; border-radius: 0;
+    border: none; padding: 1.5rem 1rem 100px 1rem; transform: translateY(100%);
+    display: flex; flex-direction: column; overflow-y: auto; background: var(--color-bg);
+  }
+  .modal-overlay.active .modal { transform: translateY(0); }
+  .modal-title { font-size: 1.5rem; }
+  .modal-close { font-size: 2.2rem; padding: 0.5rem; margin-right: -0.5rem; }
+  
+  /* Botones y campos de texto con zonas táctiles grandes (Touch Targets) */
+  .form-control, .btn { padding: 1rem; font-size: 1.05rem; }
+  .form-label { font-size: 0.95rem; }
+  
+  /* Grillas colapsables en móviles */
+  form > div[style*="grid"] { grid-template-columns: 1fr !important; }
+}
+
+/* ── Calendario UI ────────────────────────────────────────── */
+.cal-controls {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+}
+.cal-btn-group { display: flex; background: rgba(255,255,255,0.05); border-radius: 8px; overflow: hidden; }
+.cal-btn-group button {
+  background: transparent; border: none; color: var(--color-muted); padding: 0.6rem 1rem;
+  font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.9rem;
+}
+.cal-btn-group button.active { background: var(--color-primary); color: #000; }
+.cal-nav button { background: transparent; border: 1px solid var(--color-border); color: var(--color-text); padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; margin: 0 0.2rem;}
+.cal-nav button:hover { background: rgba(255,255,255,0.1); }
+
+.cal-grid-month, .cal-grid-week {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+}
+.cal-header-day { text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--color-muted); padding: 0.5rem 0; text-transform: uppercase;}
+.cal-day {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--color-border);
+  min-height: 100px; border-radius: 6px; padding: 0.4rem; cursor: pointer; transition: 0.2s;
+}
+.cal-day:hover { background: rgba(255,255,255,0.08); border-color: var(--color-primary); }
+.cal-day.today { border-color: var(--color-primary); background: rgba(74, 222, 128, 0.05); }
+.cal-day.other-month { opacity: 0.3; }
+.cal-day-num { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; display: block; text-align: right; }
+.cal-event-dot { display: none; }
+.cal-event-label {
+  font-size: 0.7rem; color: #fff; padding: 3px 5px; border-radius: 4px;
+  display: block; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.4); border: 1px solid transparent;
+}
+/* Estilos Gantt (Líneas continuas) */
+.gantt-single { /* Normal */ }
+.gantt-start { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: -0.6rem; position: relative; z-index: 2; }
+.gantt-middle { border-radius: 0; margin-left: -0.6rem; margin-right: -0.6rem; color: transparent !important; text-shadow: none; position: relative; z-index: 1; border: none; }
+.gantt-end { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -0.6rem; position: relative; z-index: 2; }
+
+.cal-grid-year {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;
+}
+.cal-mini-month { background: rgba(255,255,255,0.02); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-border); }
+.cal-mini-month h4 { text-align: center; margin-bottom: 0.5rem; color: var(--color-primary); }
+.cal-mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-mini-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; border-radius: 4px; cursor: pointer; }
+.cal-mini-day:hover { background: rgba(255,255,255,0.1); }
+.cal-mini-day.has-event { border-radius: 4px; }
+.cal-mini-day.today { background: var(--color-primary); color: #000; font-weight: 700; border-radius: 4px; }
+.cal-mini-dot-more { font-size: 0.5rem; display: block; text-align: center; }
+.cal-mini-header { text-align: center; font-size: 0.6rem; font-weight: 700; color: var(--color-muted); padding: 2px 0; }
+
+/* ── Vista Semanal Panorámica (tabla 52 semanas) ─────────── */
+.cal-week-table {
+  width: 100%; border-collapse: separate; border-spacing: 3px;
+  font-size: 0.82rem;
+}
+.cal-week-table thead th {
+  position: sticky; top: 0; background: var(--color-bg);
+  padding: 0.4rem 0.2rem; text-align: center;
+  font-size: 0.75rem; font-weight: 700; color: var(--color-muted);
+  z-index: 10; border-bottom: 2px solid var(--color-border);
+}
+.cal-week-num-header { width: 36px; color: var(--color-muted); }
+.cal-week-num {
+  text-align: center; color: var(--color-muted); font-size: 0.7rem;
+  font-weight: 700; padding: 0.2rem; vertical-align: middle;
+  white-space: nowrap;
+}
+.cal-week-cell {
+  background: rgba(255,255,255,0.02); border: 1px solid var(--color-border);
+  border-radius: 5px; padding: 0.25rem; vertical-align: top;
+  min-width: 100px; height: 80px; cursor: pointer; transition: 0.15s;
+  overflow: hidden;
+}
+.cal-week-cell:hover { background: rgba(255,255,255,0.07); border-color: var(--color-primary); }
+.cal-week-cell.today { border-color: var(--color-primary); background: rgba(74,222,128,0.05); }
+.cal-week-cell.other-month { opacity: 0.4; }
+.cal-week-day-num {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-weight: 700; font-size: 0.85rem; margin-bottom: 0.2rem; line-height: 1;
+}
+.cal-week-day-num small { font-size: 0.62rem; color: var(--color-muted); font-weight: 400; margin-left: 2px; }
+
+/* Barra Gantt genérica — se usa en mes, semana y semana panorámica */
+.cal-events-container { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.cal-gantt-bar {
+  display: flex; align-items: center;
+  background-color: var(--ev-color, #60a5fa); border-radius: 4px;
+  padding: 2px 5px; font-size: 0.68rem; font-weight: 600;
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  white-space: nowrap; overflow: hidden; cursor: pointer;
+  min-height: 18px; transition: filter 0.15s;
+}
+.cal-gantt-bar:hover { filter: brightness(1.2); }
+.cal-bar-text { overflow: hidden; text-overflow: ellipsis; }
+
+/* Gantt: continuación del evento en varios días */
+.cal-gantt-bar.gantt-start { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; }
+.cal-gantt-bar.gantt-middle {
+  border-radius: 0; opacity: 0.85;
+}
+.cal-gantt-bar.gantt-middle .cal-bar-text,
+.cal-gantt-bar.gantt-middle .cal-event-dot { display: none; }
+.cal-gantt-bar.gantt-end { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.cal-gantt-bar.gantt-start-row { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+.cal-gantt-bar.gantt-end-row { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+
+@media (max-width: 768px) {
+  .cal-week-cell { min-width: 60px; height: 60px; padding: 0.15rem; font-size: 0.7rem; }
+  .cal-week-day-num { font-size: 0.7rem; }
+  .cal-bar-text { display: none; }
+  .cal-event-dot { display: inline-block !important; width: 5px; height: 5px; border-radius: 50; background: #fff; margin-left: 2px; }
+}
+
+@media (max-width: 768px) {
+  .cal-day { min-height: 70px; }
+  .cal-event-label { display: none; }
+  .cal-event-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 2px; }
+}
+
+/* ── Tooltips ─────────────────────────────────────────── */
+.tooltip-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,0.1);
+  color: var(--color-muted); font-size: 0.7rem; font-weight: 700; cursor: help;
+  margin-left: 0.3rem; vertical-align: middle; position: relative; transition: background 0.2s;
+  font-style: normal; flex-shrink: 0;
+}
+.tooltip-icon:hover { background: rgba(96,165,250,0.2); color: #60a5fa; }
+
+.tooltip-icon::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  background: #1e2330; color: var(--color-text); border: 1px solid var(--color-border);
+  border-radius: 8px; padding: 0.5rem 0.75rem;
+  font-size: 0.78rem; font-weight: 400; line-height: 1.4;
+  width: 220px; white-space: normal; text-align: left;
+  pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 9999;
+}
+.tooltip-icon:hover::after { opacity: 1; }
+
+/* Flecha del tooltip */
+.tooltip-icon::before {
+  content: '';
+  position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--color-border);
+  pointer-events: none; opacity: 0; transition: opacity 0.2s;
+}
+.tooltip-icon:hover::before { opacity: 1; }
+
+/* En móvil, tooltip aparece hacia arriba con scroll */
+@media (max-width: 768px) {
+  .tooltip-icon::after { left: 0; transform: none; width: 180px; }
+}

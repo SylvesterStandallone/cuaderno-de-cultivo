@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Persistir la base de datos SQLite fuera del contenedor
+      - ./db:/app/db
+    restart: unless-stopped
+
+# Volumen nombrado opcional (alternativa al bind mount de arriba)
+# volumes:
+#   cultivo_db:

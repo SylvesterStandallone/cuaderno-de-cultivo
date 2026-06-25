@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <ul class="navbar-links">
+    <li><a href="/app/cultivo/" id="nav-cultivo"><span class="nav-icon">🪴</span><span class="nav-text">Cultivos</span></a></li>
+    <li><a href="/app/calendario/" id="nav-calendario"><span class="nav-icon">📅</span><span class="nav-text">Calendario</span></a></li>
+    <li><a href="/app/tareas/" id="nav-tareas"><span class="nav-icon">✅</span><span class="nav-text">Tareas</span></a></li>
+    <li><a href="/admin/" id="nav-admin"><span class="nav-icon">⚙️</span><span class="nav-text">Admin</span></a></li>
+  </ul>
+</nav>
+<script>
+  (function() {
+    const path = window.location.pathname;
+    const links = [
+      { id: 'nav-cultivo', match: '/app/cultivo/' },
+      { id: 'nav-calendario', match: '/app/calendario/' },
+      { id: 'nav-tareas', match: '/app/tareas/' },
+      { id: 'nav-admin', match: '/admin/' },
+    ];
+    links.forEach(({ id, match }) => {
+      if (path.startsWith(match)) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('active');
+      }
+    });
+  })();
+</script>

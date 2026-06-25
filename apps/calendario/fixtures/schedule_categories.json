@@ -1,0 +1,7 @@
+[
+  {"model": "calendario.schedulecategory", "pk": 1, "fields": {"nombre": "Semanal", "color": "#3788d8"}},
+  {"model": "calendario.schedulecategory", "pk": 2, "fields": {"nombre": "Mensual", "color": "#9b59b6"}},
+  {"model": "calendario.schedulecategory", "pk": 3, "fields": {"nombre": "Evento puntual", "color": "#e74c3c"}},
+  {"model": "calendario.schedulecategory", "pk": 4, "fields": {"nombre": "Mantenimiento", "color": "#2ecc71"}},
+  {"model": "calendario.schedulecategory", "pk": 5, "fields": {"nombre": "Control", "color": "#f39c12"}}
+]

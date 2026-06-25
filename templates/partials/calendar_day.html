@@ -1,0 +1,18 @@
+<div class="calendar-day" data-date="{{ day.date }}">
+  <div class="day-header">
+    <span class="day-number">{{ day.date|date:"d" }}</span>
+    <span class="day-weekday">{{ day.date|date:"D" }}</span>
+  </div>
+  {% if day.tasks %}
+  <ul class="day-tasks">
+    {% for task in day.tasks %}
+    <li class="day-task" style="border-left: 3px solid {{ task.categoria.color }}">
+      <span class="task-title">{{ task.titulo }}</span>
+      <span class="task-plant">{{ task.plant.nombre }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="no-tasks">Sin tareas</p>
+  {% endif %}
+</div>

@@ -1,0 +1,202 @@
+/* ─────────────────────────────────────────────────────────────
+   main.css — Estilos base de Calendario de Cultivo
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --color-bg: #0f1117;
+  --color-surface: #1a1d27;
+  --color-border: #2a2d3d;
+  --color-primary: #4ade80;
+  --color-primary-dark: #22c55e;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── Navbar (Barra Inferior Global) ───────────────────── */
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.5rem 0;
+  background: rgba(26, 29, 39, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--color-border);
+  border-bottom: none;
+  box-shadow: 0 -4px 30px rgba(0,0,0,0.5);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar-brand { display: none; }
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  justify-content: space-around;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-icon {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.navbar-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.4rem 1.5rem;
+  border-radius: 10px;
+  transition: color 0.2s, background 0.2s;
+  gap: 0.1rem;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: var(--color-primary);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+/* ── Container ────────────────────────────────────────── */
+body { padding-bottom: 90px; } /* Espacio para la barra fija inferior */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary), #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  margin-bottom: 3rem;
+}
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 32px rgba(74, 222, 128, 0.15);
+}
+
+.card-icon { font-size: 2.5rem; }
+.card h2 { font-size: 1.1rem; font-weight: 700; }
+.card p { font-size: 0.85rem; color: var(--color-muted); text-align: center; }
+
+.card-admin { border-color: #334155; }
+.card-admin:hover { border-color: #60a5fa; box-shadow: 0 8px 32px rgba(96, 165, 250, 0.15); }
+
+/* ── Calendar day ─────────────────────────────────────────── */
+.calendar-day {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  min-height: 100px;
+}
+
+.day-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.day-number { font-size: 1.4rem; font-weight: 700; }
+.day-weekday { font-size: 0.8rem; color: var(--color-muted); text-transform: uppercase; }
+
+.day-tasks { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.day-task {
+  padding: 0.35rem 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.task-title { display: block; font-weight: 600; }
+.task-plant { display: block; color: var(--color-muted); font-size: 0.78rem; }
+
+.no-tasks { font-size: 0.8rem; color: var(--color-border); }
+
+/* ── Messages ─────────────────────────────────────────────── */
+.messages { list-style: none; margin-bottom: 1.5rem; }
+.messages li {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.messages li.success { border-color: var(--color-primary); }
+.messages li.error { border-color: #ef4444; }
+
+/* ── Responsive: móviles ajustan el padding del nav ───────── */
+@media (max-width: 768px) {
+  .navbar-links a { padding: 0.4rem 0.8rem; }
+  .container { padding-top: 1rem; }
+}
