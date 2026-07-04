@@ -24,4 +24,5 @@ urlpatterns = [
     path("app/cultivo/", TemplateView.as_view(template_name="app/cultivo.html"), name="app_cultivo"),
     path("app/calendario/", TemplateView.as_view(template_name="app/calendario.html"), name="app_calendario"),
     path("app/tareas/", TemplateView.as_view(template_name="app/tareas.html"), name="app_tareas"),
+    path("app/inventario/", TemplateView.as_view(template_name="app/inventario.html"), name="app_inventario"),
 ]

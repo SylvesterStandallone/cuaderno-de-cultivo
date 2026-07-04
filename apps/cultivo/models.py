@@ -11,6 +11,7 @@ Orden de definición respetando las dependencias de FK:
 """
 from datetime import date
 from django.db import models
+from django.core.exceptions import ValidationError
 
 
 class Genetic(models.Model):
@@ -107,13 +108,28 @@ class Plant(models.Model):
     fecha_registro = models.DateField(null=True, blank=True, help_text="Fecha en que se anotó en la app. Por defecto igual a fecha_inicio.")
     dia_juliano = models.PositiveIntegerField(editable=False, null=True, blank=True)
     notas = models.TextField(blank=True, default="")
+    cosecha_gramos = models.DecimalField(
+        max_digits=7, 
+        decimal_places=2, 
+        null=True, 
+        blank=True, 
+        help_text="Gramos en seco manicurados y enfrascados."
+    )
 
     class Meta:
         verbose_name = "Planta"
         verbose_name_plural = "Plantas"
         ordering = ["lot", "nombre"]
 
+    def clean(self):
+        super().clean()
+        if self.estado == "cosechada" and self.cosecha_gramos is None:
+            raise ValidationError({
+                "cosecha_gramos": "Debes indicar los gramos cosechados al finalizar la planta."
+            })
+
     def save(self, *args, **kwargs):
+        self.clean()
         if self.fecha_inicio:
             self.dia_juliano = self.fecha_inicio.timetuple().tm_yday
         super().save(*args, **kwargs)

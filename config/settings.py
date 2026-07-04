@@ -5,6 +5,7 @@ Lee todas las variables sensibles desde el archivo .env usando python-decouple.
 from pathlib import Path
 from datetime import timedelta
 from decouple import config, Csv
+import dj_database_url
 
 # ─── Rutas base ───────────────────────────────────────────────────────────────
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -74,14 +75,21 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# ─── Base de datos SQLite ─────────────────────────────────────────────────────
+# ─── Base de datos (Soporte PostgreSQL/Supabase y fallback a SQLite) ───
 _db_path = config("DB_PATH", default="db/cultivo.db")
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / _db_path,
+database_url = config("DATABASE_URL", default=None)
+
+if database_url:
+    DATABASES = {
+        "default": dj_database_url.parse(database_url, conn_max_age=600)
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / _db_path,
+        }
+    }
 
 # ─── Validación de contraseñas ────────────────────────────────────────────────
 AUTH_PASSWORD_VALIDATORS = [

@@ -202,6 +202,16 @@ async function handlePlantSubmit(e) {
         return;
     }
 
+    // Gramos cosechados (solo si estado == cosechada)
+    const cosechaGramosInput = document.getElementById('plant-cosecha-gramos');
+    const cosechaGramos = cosechaGramosInput ? cosechaGramosInput.value : '';
+    if (estado === 'cosechada' && !cosechaGramos) {
+        alert("Debes indicar los gramos cosechados para finalizar la planta.");
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Guardar Planta(s)';
+        return;
+    }
+
     try {
         // Crear las plantas en lote (batch)
         for (let i = 1; i <= cantidad; i++) {
@@ -216,6 +226,11 @@ async function handlePlantSubmit(e) {
                 fecha_registro: fechaRegistro,
                 notas: notas
             };
+
+            // Incluir gramos solo si hay valor
+            if (cosechaGramos) {
+                pData.cosecha_gramos = parseFloat(cosechaGramos);
+            }
 
             
             const newPlant = await API.post('/api/cultivo/plants/', pData);

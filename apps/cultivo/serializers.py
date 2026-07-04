@@ -31,3 +31,19 @@ class PlantSerializer(serializers.ModelSerializer):
         model = Plant
         fields = "__all__"
         read_only_fields = ("dia_juliano",)
+
+    def validate(self, data):
+        # DRF no llama a model.clean() por defecto en serializadores genéricos
+        estado = data.get("estado")
+        if not estado and self.instance:
+            estado = self.instance.estado
+
+        cosecha_gramos = data.get("cosecha_gramos")
+        if "cosecha_gramos" not in data and self.instance:
+            cosecha_gramos = self.instance.cosecha_gramos
+
+        if estado == "cosechada" and cosecha_gramos is None:
+            raise serializers.ValidationError({
+                "cosecha_gramos": "Debes indicar los gramos cosechados al finalizar la planta."
+            })
+        return data
